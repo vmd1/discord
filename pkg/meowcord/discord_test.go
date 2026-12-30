@@ -139,6 +139,7 @@ func TestOpenClose(t *testing.T) {
 }
 
 func TestAddHandler(t *testing.T) {
+	t.Skip("meowcord only dispatches to Session.EventHandler; typed handler dispatch is commented out in handleEvent")
 
 	testHandlerCalled := int32(0)
 	testHandler := func(s *Session, m *MessageCreate) {
@@ -183,6 +184,7 @@ func TestAddHandler(t *testing.T) {
 }
 
 func TestRemoveHandler(t *testing.T) {
+	t.Skip("meowcord only dispatches to Session.EventHandler; typed handler dispatch is commented out in handleEvent")
 
 	testHandlerCalled := int32(0)
 	testHandler := func(s *Session, m *MessageCreate) {

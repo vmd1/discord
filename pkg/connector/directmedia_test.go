@@ -1,21 +1,22 @@
 package connector
 
 import (
+	"fmt"
 	"testing"
 	"time"
 )
 
+// The parser rejects timestamps that have passed or are over a year ahead, so
+// the input has to be relative to the current time.
 func TestParseAttachmentExpiryParam(t *testing.T) {
-	losAngeles, err := time.LoadLocation("America/Los_Angeles")
-	if err != nil {
-		t.Fatalf("failed to load test timezone: %v", err)
+	want := time.Now().Add(24 * time.Hour).Truncate(time.Second)
+
+	got := parseAttachmentExpiryParam(fmt.Sprintf("%08x", want.Unix()))
+
+	if !got.Equal(want) {
+		t.Fatalf("unexpected parsed expiry: got %s, want %s", got, want)
 	}
-
-	expiry := parseAttachmentExpiryParam("69be6214").In(losAngeles)
-	got := expiry.String()
-	want := "2026-03-21 02:17:08 -0700 PDT"
-
-	if got != want {
-		t.Fatalf("unexpected parsed expiry: got %q, want %q", got, want)
+	if expired := parseAttachmentExpiryParam("69be6214"); !expired.IsZero() {
+		t.Fatalf("expired timestamp was accepted: %s", expired)
 	}
 }
