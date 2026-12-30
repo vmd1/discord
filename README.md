@@ -1,11 +1,26 @@
 # mautrix-discord
 
-> [!CAUTION]
-> This branch houses a work-in-progress rewrite of the bridge to interface with
-> [Megabridge/"bridgev2"][bridgev2]. This branch is **NOT** ready for general
-> consumption, especially for self-hosting.
+## About this fork
 
-[bridgev2]: https://github.com/mautrix/go/tree/38278ef37d199d3a9deba04b825a094eea6c1d10/bridgev2/unorganized-docs
+A fork of [mautrix/discord](https://github.com/mautrix/discord), based on upstream's
+`megadiscord` branch: the rewrite on [bridgev2][bridgev2], which has the provisioning API
+(`/_matrix/provision/v3/...`) that upstream's legacy `main` lacks. Upstream calls that branch
+work in progress, and so is this. The fork's default branch is `bridgev2`.
+
+Differences from upstream `megadiscord`:
+
+* The Dockerfile builds `cmd/mautrix-discord`.
+* GitHub Actions tests and publishes `ghcr.io/vmd1/discord` (amd64 and arm64).
+* Stale tests are fixed or skipped.
+
+### Running it
+
+Generate a config with `mautrix-discord -e`; the legacy (v0.7.x) config layout is not converted.
+A legacy v0.7.x database is migrated on first start (take a backup first). If that database used
+end-to-bridge encryption, set `encryption.pickle_key: maunium.net/go/mautrix-whatsapp`,
+the key the legacy bridge used. Licensed under the AGPL, like upstream.
+
+[bridgev2]: https://github.com/mautrix/go/tree/main/bridgev2
 
 A Matrix-Discord puppeting bridge based on [discordgo](https://github.com/bwmarrin/discordgo).
 
